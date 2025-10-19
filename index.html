@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWings Airlines - Book Your Flight</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-plane"></i>
+                <span>SkyWings Airlines</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container" id="progressContainer" style="display: none;">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span>Search</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span>Select Flight</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span>Passenger Info</span>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <span>Summary</span>
+                </div>
+                <div class="progress-step" data-step="5">
+                    <div class="step-circle">5</div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Your Journey Begins Here</h1>
+                <p class="hero-subtitle">Discover amazing destinations with SkyWings Airlines. Book your flight and create unforgettable memories.</p>
+                <button id="bookFlightBtn" class="btn btn-primary btn-large">
+                    <i class="fas fa-plane-departure"></i>
+                    Book A Flight
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Details Section -->
+    <section id="booking" class="section booking-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-search"></i> Search Flights</h2>
+                <p>Find the perfect flight for your journey</p>
+            </div>
+
+            <form id="bookingForm" class="booking-form">
+                <div class="form-grid">
+                    <!-- Flight Route -->
+                    <div class="form-group">
+                        <label for="fromAirport">From</label>
+                        <select id="fromAirport" name="from" required>
+                            <option value="">Select departure city</option>
+                            <option value="MNL">Manila (MNL)</option>
+                            <option value="CEB">Cebu (CEB)</option>
+                            <option value="DVO">Davao (DVO)</option>
+                            <option value="ILO">Iloilo (ILO)</option>
+                            <option value="BCD">Bacolod (BCD)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toAirport">To</label>
+                        <select id="toAirport" name="to" required>
+                            <option value="">Select destination city</option>
+                            <option value="MNL">Manila (MNL)</option>
+                            <option value="CEB">Cebu (CEB)</option>
+                            <option value="DVO">Davao (DVO)</option>
+                            <option value="ILO">Iloilo (ILO)</option>
+                            <option value="BCD">Bacolod (BCD)</option>
+                        </select>
+                    </div>
+
+                    <!-- Flight Type -->
+                    <div class="form-group full-width">
+                        <label>Flight Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="flightType" value="roundtrip" checked>
+                                <span class="radio-custom"></span>
+                                Round Trip
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="flightType" value="oneway">
+                                <span class="radio-custom"></span>
+                                One Way
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="form-group">
+                        <label for="departDate">Departure Date</label>
+                        <input type="date" id="departDate" name="departDate" required>
+                    </div>
+
+                    <div class="form-group" id="returnDateGroup">
+                        <label for="returnDate">Return Date</label>
+                        <input type="date" id="returnDate" name="returnDate">
+                    </div>
+
+                    <!-- Passengers -->
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers" name="passengers" required>
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5 Passengers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Search Flights
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Flight Selection Section -->
+    <section id="flights" class="section flights-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-plane"></i> Available Flights</h2>
+                <p id="flightSearchSummary">Select your preferred flights</p>
+            </div>
+
+            <div id="outboundFlights" class="flight-group">
+                <h3>Outbound Flights</h3>
+                <div id="outboundFlightList" class="flight-list"></div>
+            </div>
+
+            <div id="returnFlights" class="flight-group" style="display: none;">
+                <h3>Return Flights</h3>
+                <div id="returnFlightList" class="flight-list"></div>
+            </div>
+
+            <div class="form-actions">
+                <button id="backToBooking" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+                <button id="continueToPassenger" class="btn btn-primary" disabled>
+                    Continue
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Passenger Information Section -->
+    <section id="passenger" class="section passenger-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Passenger Information</h2>
+                <p>Please provide details for all passengers</p>
+            </div>
+
+            <form id="passengerForm">
+                <div id="passengerForms"></div>
+
+                <div class="form-actions">
+                    <button type="button" id="backToFlights" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Continue
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary" class="section summary-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-file-alt"></i> Booking Summary</h2>
+                <p>Review your booking details</p>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3><i class="fas fa-plane-departure"></i> Flight Details</h3>
+                    <div id="summaryFlights"></div>
+                </div>
+
+                <div class="summary-card">
+                    <h3><i class="fas fa-users"></i> Passenger Details</h3>
+                    <div id="summaryPassengers"></div>
+                </div>
+
+                <div class="summary-card">
+                    <h3><i class="fas fa-calculator"></i> Price Breakdown</h3>
+                    <div id="summaryPricing"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button id="backToPassenger" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
+                <button id="bookNow" class="btn btn-primary btn-large">
+                    <i class="fas fa-credit-card"></i>
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Section -->
+    <section id="confirmation" class="section confirmation-section" style="display: none;">
+        <div class="container">
+            <div class="confirmation-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your flight has been successfully booked.</p>
+                
+                <div class="booking-reference">
+                    <h3>Booking Reference</h3>
+                    <div id="bookingReferenceNumber" class="reference-number"></div>
+                </div>
+
+                <div id="confirmationDetails" class="confirmation-details"></div>
+
+                <div class="form-actions">
+                    <button id="newBooking" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        New Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SkyWings Airlines</h4>
+                    <p>Your trusted partner for comfortable and safe flights worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#booking">Book Flight</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@skywings.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SkyWings Airlines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
